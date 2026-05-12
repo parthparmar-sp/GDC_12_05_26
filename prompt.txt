@@ -1,0 +1,119 @@
+================================================================
+MASTER BUILD PROMPT — ElectionPulse AI
+Agent Premier League Hackathon — Challenge 2
+================================================================
+
+Create a modern full-stack AI-powered election analytics dashboard
+called "ElectionPulse AI".
+
+----------------------------------------------------------------
+TECH STACK
+----------------------------------------------------------------
+Frontend:  React + Vite, Recharts, inline CSS (dark theme)
+AI:        Claude API (Anthropic) — claude-sonnet-4-20250514
+Testing:   Playwright (Python) — 25 test cases
+
+----------------------------------------------------------------
+DESIGN SYSTEM
+----------------------------------------------------------------
+Background:    #0B1020
+Cards:         #131A2B
+Primary Accent:#00D4FF  (cyan/blue)
+Secondary:     #7C3AED  (indigo/violet)
+Success:       #14F195  (green)
+Font:          Space Grotesk (Google Fonts)
+Style:         Dark glassmorphism, gradient text, smooth animations
+
+----------------------------------------------------------------
+PAGES / TABS (5 total)
+----------------------------------------------------------------
+
+1. OVERVIEW
+   - Sticky navbar with logo + 5 tab buttons + live badge
+   - Hero section with gradient orbs and CTA buttons
+   - 4 stat cards: Leading Party, Avg Turnout, Swing Seats, Alerts
+   - PieChart: seat distribution
+   - BarChart: vote share by constituency
+   - AI Summary card with "Generate AI Summary" button
+
+2. ANALYTICS
+   - LineChart: vote count timeline (8AM–6PM)
+   - RadarChart: party performance across 6 dimensions
+   - Constituency intelligence table (8 rows):
+     * Progress bars for each party %
+     * Turnout vs previous election (delta)
+     * Status (SWING or PARTY +margin)
+     * Risk badge (HIGH/MEDIUM/LOW)
+   - BarChart: turnout comparison (current vs previous)
+
+3. PREDICTIONS
+   - 3 probability cards: NDP 62%, UPF 31%, IND 7%
+   - Progress bars per card
+   - "Run AI Predictions" button → Claude AI full report
+
+4. ALERTS
+   - 4 pre-built risk alerts (Surat North, Rajkot West, etc.)
+   - Color-coded: RED = HIGH, YELLOW = MEDIUM
+   - "Scan for Anomalies" button → Claude AI generates 3 new alerts
+
+5. CHAT
+   - Full chat UI with message bubbles
+   - Claude AI responds to election questions
+   - Quick question sidebar (7 suggested prompts)
+   - Live stats panel showing current seat counts
+   - Enter key support + Send button
+
+----------------------------------------------------------------
+AI FEATURES (Claude API)
+----------------------------------------------------------------
+
+Function: callClaude(messages, system)
+Endpoint: POST https://api.anthropic.com/v1/messages
+Model:    claude-sonnet-4-20250514
+Tokens:   1000 max
+
+4 AI capabilities:
+  A) Election Summary   → analyze all 8 constituency data points
+  B) Predictions        → win probability + seat projections
+  C) Risk Alerts        → anomaly detection for high/medium risk seats
+  D) Chat Assistant     → conversational Q&A with election context
+
+----------------------------------------------------------------
+DATA STRUCTURE
+----------------------------------------------------------------
+
+CONSTITUENCIES = [
+  {
+    name: string,        // e.g. "Ahmedabad East"
+    partyA: number,      // NDP vote % (0-100)
+    partyB: number,      // UPF vote % (0-100)
+    partyC: number,      // IND vote % (0-100)
+    turnout: number,     // current turnout %
+    prev: number,        // previous election turnout %
+    risk: "low"|"medium"|"high"
+  }
+]
+
+----------------------------------------------------------------
+WINNING PITCH (use these keywords)
+----------------------------------------------------------------
+"ElectionPulse AI simplifies large-scale election information into
+intuitive AI-generated insights, visual dashboards, and predictive
+analytics — making election data understandable for common citizens."
+
+Keywords: AI-powered, real-time insights, election intelligence,
+predictive analytics, democratizing data, citizen-friendly analytics,
+transparency, AI summarization, AI monitoring
+
+----------------------------------------------------------------
+WHAT TO AVOID
+----------------------------------------------------------------
+- Complex backend / real APIs
+- Authentication system
+- Over-engineering
+- Too many features beyond the 5 tabs
+- External CSS frameworks (Tailwind not needed)
+
+================================================================
+GOAL: Build the most impressive demo in limited time.
+================================================================

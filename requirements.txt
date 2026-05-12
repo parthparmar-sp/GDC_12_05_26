@@ -1,0 +1,44 @@
+# ================================================================
+# ElectionPulse AI — Python Test Dependencies
+# ================================================================
+# Install with:
+#   pip install -r requirements.txt
+#   python -m playwright install chromium
+# ================================================================
+
+# Playwright — browser automation for E2E testing
+playwright>=1.40.0
+
+# ================================================================
+# Node.js / npm dependencies are in package.json
+# Run: npm install
+# ================================================================
+
+# ================================================================
+# FULL SETUP GUIDE
+# ================================================================
+#
+# 1. Install Node dependencies:
+#      npm install
+#
+# 2. Install Python test dependencies:
+#      pip install -r requirements.txt
+#
+# 3. Install Chromium browser for Playwright:
+#      python -m playwright install chromium
+#
+# 4. Build the app:
+#      npm run build
+#
+# 5. Start preview server:
+#      npm run preview &
+#
+# 6. Run all 25 tests:
+#      python tests/electionpulse.test.py
+#
+# Expected output:
+#   ✅ PASSED : 25 / 25
+#   ❌ FAILED : 0 / 25
+#   📊 SCORE  : 100%
+#
+# ================================================================
